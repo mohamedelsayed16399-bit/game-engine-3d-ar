@@ -299,6 +299,22 @@ function tmplPlatformer(){
   o.push(newObj('cube',{name:'خطر',pos:[0,-2,-6],scale:[80,0.5,80],color:'#ff0000',body:'trigger',tex:'none',opacity:0.0,script:SCRIPTS.killzone}));
   return { settings:{ title:'مغامرة المنصات' }, objects:o };
 }
+function tmplDelivery(){
+  var o = [];
+  o.push(newObj('plane',{name:'المدينة',pos:[0,-0.05,0],scale:[22,1,22],color:'#9aa3ad'}));
+  o.push(newObj('player',{name:'عامل التوصيل',pos:[0,1.5,8]}));
+  // أسوار المدينة
+  [[0,1,-11,23,2,1],[0,1,11,23,2,1],[-11,1,0,1,2,23],[11,1,0,1,2,23]].forEach(function(p,i){ o.push(newObj('cube',{name:'سور '+(i+1),pos:[p[0],p[1],p[2]],scale:[p[3],p[4],p[5]],color:'#6b7280'})); });
+  // مباني كعقبات
+  [[-6,2,-4,4,4,4,'#c98f5f'],[6,2.5,-6,5,5,4,'#8fa8c9'],[-5,1.5,3,3,3,5,'#a8c98f'],[7,2,4,4,4,3,'#c98fa8'],[0,3,-8,4,6,3,'#b0a0d8']].forEach(function(p,i){ o.push(newObj('cube',{name:'مبنى '+(i+1),pos:[p[0],p[1],p[2]],scale:[p[3],p[4],p[5]],color:p[6]})); });
+  // طرود للتوصيل (تُجمع باللمس)
+  [[-8,1,-8],[8,1,-1],[-2,1,-2],[4,1,7],[-8,1,7]].forEach(function(p,i){ o.push(newObj('coin',{name:'طرد '+(i+1),pos:p,color:'#ffb45c'})); });
+  // منطقة التسليم والفوز
+  o.push(newObj('goal',{name:'نقطة التسليم',pos:[0,1.5,-9.5]}));
+  // مؤقت 60 ثانية
+  o.push(newObj('cube',{name:'المؤقت',pos:[0,-5,0],scale:[0.5,0.5,0.5],body:'static',tex:'none',opacity:0.0,script:SCRIPTS.timer}));
+  return { settings:{ title:'توصيل الطلبات' }, objects:o };
+}
 function tmplArena(){
   var o = [];
   o.push(newObj('plane',{name:'الأرض',pos:[0,-0.05,0],scale:[30,1,30],color:'#4b6bb0',tex:'grid'}));
@@ -323,7 +339,7 @@ function tmplLabyrinth(){
   o.push(newObj('light',{pos:[0,6,0],intensity:120}));
   return { settings:{ title:'المتاهة', sky:'#14213d', camera:'top', camDist:9, camHeight:6 }, objects:o };
 }
-var TEMPLATES = { stealth:['🕵 تسلل (حراس ومفتاح وباب)',tmplStealth], td:['🏰 دفاع القاعدة (اطلق على الأعداء بزر الفعل)',tmplTD], race:['🏁 سباق البوابات (6 بوابات بالترتيب)',tmplRace], treasure:['💎 كنز الجزيرة (اجمع 3 جواهر وافتح الصندوق)',tmplTreasure], timerace:['⏱ سباق مع الزمن (اجمع العملات في 45 ثانية)',tmplTimeRace], waves:['🌊 صمود الموجات (5 موجات أعداء)',tmplWaves], gauntlet:['🌀 ممر العقبات (بندول وعارضة وأبراج)',tmplGauntlet], parkour:['🧗 برج باركور (منصات متحركة وساقطة)',tmplParkour], puzzle:['🔑 غرفة لغز (مفتاح وباب ومؤقت)',tmplPuzzle], fps:['🎯 منظور أول: إطلاق نار',tmplFPS], physics:['⚽ ملعب فيزياء (كرات ترتد)',tmplPhysics], showcase:['✨ عرض المزايا (ماء ونار وثلج)',tmplShowcase], shooter:['🔫 مطاردة وإطلاق نار',tmplShooter], random:['🎲 مرحلة عشوائية جديدة',tmplRandom], platformer:['🏞 منصات',tmplPlatformer], arena:['🏟 ساحة عملات',tmplArena], maze:['🧱 متاهة',tmplLabyrinth], empty:['⬜ مشروع فارغ',tmplEmpty] };
+var TEMPLATES = { stealth:['🕵 تسلل (حراس ومفتاح وباب)',tmplStealth], td:['🏰 دفاع القاعدة (اطلق على الأعداء بزر الفعل)',tmplTD], race:['🏁 سباق البوابات (6 بوابات بالترتيب)',tmplRace], treasure:['💎 كنز الجزيرة (اجمع 3 جواهر وافتح الصندوق)',tmplTreasure], timerace:['⏱ سباق مع الزمن (اجمع العملات في 45 ثانية)',tmplTimeRace], waves:['🌊 صمود الموجات (5 موجات أعداء)',tmplWaves], gauntlet:['🌀 ممر العقبات (بندول وعارضة وأبراج)',tmplGauntlet], parkour:['🧗 برج باركور (منصات متحركة وساقطة)',tmplParkour], puzzle:['🔑 غرفة لغز (مفتاح وباب ومؤقت)',tmplPuzzle], fps:['🎯 منظور أول: إطلاق نار',tmplFPS], physics:['⚽ ملعب فيزياء (كرات ترتد)',tmplPhysics], showcase:['✨ عرض المزايا (ماء ونار وثلج)',tmplShowcase], shooter:['🔫 مطاردة وإطلاق نار',tmplShooter], random:['🎲 مرحلة عشوائية جديدة',tmplRandom], platformer:['🏞 منصات',tmplPlatformer], delivery:['🛵 توصيل الطلبات (اجمع الطرود وسلّمها في 60 ثانية)',tmplDelivery], arena:['🏟 ساحة عملات',tmplArena], maze:['🧱 متاهة',tmplLabyrinth], empty:['⬜ مشروع فارغ',tmplEmpty] };
 
 /* ===== الحالة ===== */
 var clip = [], multi = [], state = null, selId = null, undoStack = [], redoStack = [], tool = 'move', snap = 0, mode = 'edit', run = null, dirty = false;
