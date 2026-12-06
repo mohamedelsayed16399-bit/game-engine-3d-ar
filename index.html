@@ -55,6 +55,13 @@ dialog pre{direction:ltr;text-align:left;background:#11131d;padding:8px;border-r
  #bottom{height:260px}
  #top .brand{display:none}.btn{padding:6px 8px;font-size:13px}
 }
+/* simfix2 tap targets: 44px minimum touch size */
+.btn{min-height:44px;min-width:44px}
+.btn.sm{min-height:44px;min-width:44px}
+.stabs button,.tabs button{min-height:44px}
+input:not([type=range]):not([type=checkbox]):not([type=hidden]),select,textarea{min-height:44px}
+input[type=color]{width:44px;height:44px}
+#prefabGrid button,#addGrid button{min-height:44px}
 </style></head><body>
 <div id="top">
  <span class="brand">🎮 محرك الألعاب</span>
@@ -134,12 +141,13 @@ game.give(name,n,icon)  game.count(name)
 game.save(key,value)  game.load(key,default)
 game.camera.follow(obj)  game.camera.shake(a)</pre>
 <p class="hint">٥. اضغط ▶ لتجربة اللعبة، و ⬇ لتصدير ملف HTML واحد جاهز للنشر.</p><button class="btn close">إغلاق</button></dialog>
+<dialog id="dlgName"><h3 id="nameTitle">الاسم</h3><div class="row"><input id="nameIn" style="flex:1"></div><button class="btn play" id="nameOk">حفظ</button> <button class="btn close">إلغاء</button></dialog>
 <script>window.THREE_SRC="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js";/* THREE_SRC = نسخة UMD بتتضمّن نصياً جوه اللعبة المُصدَّرة (ملف HTML واحد) — المحرر نفسه بيستخدم نسخة الـmodule تحت */</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
 window.THREE = THREE;
-for (const src of ['runtime.js?v=15', 'editor.js?v=26']) {
+for (const src of ['runtime.js?v=15', 'editor.js?v=27']) {
   await new Promise((resolve, reject) => {
     const sc = document.createElement('script');
     sc.src = src; sc.onload = resolve; sc.onerror = reject;
