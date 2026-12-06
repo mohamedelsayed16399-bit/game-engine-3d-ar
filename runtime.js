@@ -188,7 +188,9 @@ function GameCore(THREE, container, data, opts){
   }
   var skipIntro = false; try{ skipIntro = !!window.__noIntro || sessionStorage.getItem('engine.noIntro') === '1'; sessionStorage.removeItem('engine.noIntro'); }catch(x){} window.__noIntro = false; if((opts.curLevel || 0) > 0) skipIntro = true;
   if(S.intro && !skipIntro){ var iv = document.createElement('div'); iv.style.cssText = 'position:absolute;inset:0;background:linear-gradient(#0b1030ee,#1b2a6bee);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;pointer-events:auto;text-align:center;padding:20px;z-index:5';
-    var touchy = !!opts.touch; iv.innerHTML = '<div style="font-size:40px;font-weight:900;color:#ffd23f;text-shadow:0 4px 14px #000">' + (S.title || 'لعبتي') + '</div><div style="font-size:16px;opacity:.9;line-height:1.9">' + (touchy ? '🕹 العصا للحركة • قفز للقفز • فعل للتفاعل' : '⌨ WASD أو الأسهم للحركة • المسافة للقفز • E للتفاعل • P للإيقاف') + '<br>اجمع النجوم ووصّل للهدف 🏁</div>';
+    var touchy = !!opts.touch;
+    var tt = document.createElement('div'); tt.style.cssText = 'font-size:40px;font-weight:900;color:#ffd23f;text-shadow:0 4px 14px #000'; tt.textContent = S.title || 'لعبتي'; iv.appendChild(tt);
+    var hp = document.createElement('div'); hp.style.cssText = 'font-size:16px;opacity:.9;line-height:1.9'; hp.textContent = touchy ? '🕹 العصا للحركة • قفز للقفز • فعل للتفاعل' : '⌨ WASD أو الأسهم للحركة • المسافة للقفز • E للتفاعل • P للإيقاف'; hp.appendChild(document.createElement('br')); hp.appendChild(document.createTextNode('اجمع النجوم ووصّل للهدف 🏁')); iv.appendChild(hp);
     var sb = document.createElement('button'); sb.textContent = 'ابدأ اللعب ▶'; sb.style.cssText = 'font:800 22px Tahoma;padding:12px 34px;border:0;border-radius:16px;background:#ffd23f;color:#222;cursor:pointer;margin-top:10px'; iv.appendChild(sb); ui.appendChild(iv); paused = true;
     sb.onclick = function(){ iv.remove(); paused = false; }; }
   var kpause = function(e){ if(iv && iv.parentNode) return; if(e.code === 'KeyP' || e.code === 'Escape') setPause(!paused); }; window.addEventListener('keydown', kpause);
