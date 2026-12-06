@@ -134,10 +134,19 @@ game.give(name,n,icon)  game.count(name)
 game.save(key,value)  game.load(key,default)
 game.camera.follow(obj)  game.camera.shake(a)</pre>
 <p class="hint">٥. اضغط ▶ لتجربة اللعبة، و ⬇ لتصدير ملف HTML واحد جاهز للنشر.</p><button class="btn close">إغلاق</button></dialog>
-<script>window.THREE_SRC="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js";</script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script src="runtime.js?v=15"></script>
-<script src="editor.js?v=26"></script>
+<script>window.THREE_SRC="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js";/* THREE_SRC = نسخة UMD بتتضمّن نصياً جوه اللعبة المُصدَّرة (ملف HTML واحد) — المحرر نفسه بيستخدم نسخة الـmodule تحت */</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+window.THREE = THREE;
+for (const src of ['runtime.js?v=15', 'editor.js?v=26']) {
+  await new Promise((resolve, reject) => {
+    const sc = document.createElement('script');
+    sc.src = src; sc.onload = resolve; sc.onerror = reject;
+    document.body.appendChild(sc);
+  });
+}
+</script>
 <script>
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(function(){}); }
 </script>

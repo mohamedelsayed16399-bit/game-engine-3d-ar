@@ -3,7 +3,7 @@
 // (Three.js 0.160.0) بتتخزن runtime بعد أول تحميل وتتقدم cache-first بعد كده،
 // فاللعبة تشتغل أوفلاين بعد أول مرة. أول مرة يحتاج إنترنت.
 // إصلاح 2026-12-06: إضافة تخزين runtime للـCDN (كان الأوفلاين بيفشل رغم ادعاء PWA) + رفع إصدار الكاش.
-const CACHE = 'game-engine-3d-ar-v4';
+const CACHE = 'game-engine-3d-ar-v5';
 const CDN_CACHE = 'game-engine-3d-ar-cdn-v1';
 const KEEP = [CACHE, CDN_CACHE];
 const CORE = ['./', './index.html', './README.md', './editor.js', './runtime.js'];
