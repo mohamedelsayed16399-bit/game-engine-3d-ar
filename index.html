@@ -9,7 +9,10 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#14161f;color:#e8eaf3;font-family:Tahoma,Arial,sans-serif;font-size:14px}
 body{display:flex;flex-direction:column;height:100dvh}
-#top{display:flex;gap:6px;align-items:center;padding:6px 8px;background:#1d2030;border-bottom:1px solid #2b3050;flex-wrap:wrap}
+#top{display:flex;gap:6px;align-items:center;padding:6px 8px;background:#1d2030;border-bottom:1px solid #2b3050;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;height:58px;box-sizing:border-box;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#top::-webkit-scrollbar{display:none}
+#top>*{flex:0 0 auto}
+#top .tbic{width:20px;height:20px;min-width:20px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #top .brand{font-weight:800;color:#ffd23f;margin-inline-end:6px;font-size:15px}
 .btn{background:#2a3050;color:#e8eaf3;border:1px solid #3a4272;border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer;white-space:nowrap}
 .btn:hover{background:#343c66}.btn:disabled{opacity:.4;cursor:default}.btn.sm{padding:3px 8px;font-size:12px}
@@ -65,9 +68,9 @@ input[type=color]{width:44px;height:44px}
 </style></head><body>
 <div id="top">
  <span class="brand">🎮 محرك الألعاب</span>
- <button class="btn play" id="bPlay">▶ تشغيل</button><button class="btn stop" id="bStop" style="display:none">■ إيقاف</button>
+ <button class="btn play" id="bPlay">▶ تشغيل</button>
  <span class="sep"></span>
- <button class="btn" id="bUndo" title="تراجع">↶</button><button class="btn" id="bRedo" title="إعادة">↷</button>
+ <button class="btn" id="bUndo" title="تراجع" aria-label="تراجع"><svg class="tbic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg></button><button class="btn" id="bRedo" title="إعادة" aria-label="إعادة"><svg class="tbic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"/></svg></button>
  <button class="btn" id="bTemplates">📦 قوالب</button><button class="btn" id="bSet">⚙ إعدادات</button>
  <button class="btn" id="bSave">💾 حفظ</button><button class="btn" id="bOpen">📂 فتح</button>
  <button class="btn" id="bExport" style="background:#7a3df0;border-color:#a77bff">⬇ تصدير لعبة</button>
