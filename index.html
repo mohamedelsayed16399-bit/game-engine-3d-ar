@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>محرك ألعاب 3D في المتصفح</title>
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.svg">
 <meta name="description" content="محرك ألعاب 3D في المتصفح — مشروع عربي في المتصفح (لعبة 3D)">
 <style>
@@ -65,7 +65,65 @@ dialog pre{direction:ltr;text-align:left;background:#11131d;padding:8px;border-r
 input:not([type=range]):not([type=checkbox]):not([type=hidden]),select,textarea{min-height:44px}
 input[type=color]{width:44px;height:44px}
 #prefabGrid button,#addGrid button{min-height:44px}
-</style></head><body>
+</style><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+</head><body>
+<!-- playhub-apk-banner:v2 -->
+<style id="playhub-apk-style">
+#playhub-apk-banner{position:relative;z-index:2147483000;display:flex;align-items:stretch;gap:4px;
+ flex:none;width:100%;box-sizing:border-box;margin:0;
+ background:linear-gradient(135deg,#0b7a43,#12a35c);color:#fff;font-family:system-ui,sans-serif;
+ padding:4px 6px;padding-top:calc(4px + env(safe-area-inset-top,0px));box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#playhub-apk-banner a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+ min-height:48px;padding:6px 10px;color:#fff;text-decoration:none;font-weight:800;font-size:16px;
+ line-height:1.25;text-align:center;border-radius:10px}
+#playhub-apk-banner a:active{background:rgba(255,255,255,.18)}
+#playhub-apk-banner button{flex:none;width:48px;min-height:48px;border:0;border-radius:10px;
+ background:rgba(255,255,255,.22);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+</style>
+<div id="playhub-apk-banner" dir="rtl" role="region" aria-label="تثبيت التطبيق">
+<a href="https://mohamedelsayed16399-bit.github.io/game-engine-3d-ar/apk/game-engine-3d-ar.apk" download>📲 ثبّت التطبيق على موبايلك (APK)</a>
+<button type="button" aria-label="إخفاء شريط التثبيت">×</button>
+</div>
+<script id="playhub-apk-script">(function(){
+var B=document.getElementById('playhub-apk-banner');if(!B)return;
+function installed(){try{
+ if(sessionStorage.getItem('playhubInstalled')==='1')return true;
+ var cap=window.Capacitor;
+ if(cap&&((cap.isNativePlatform&&cap.isNativePlatform())||cap.Plugins))return true;
+ if(location.protocol==='capacitor:'||location.protocol==='file:')return true;
+ if(document.referrer.indexOf('android-app://')===0){sessionStorage.setItem('playhubInstalled','1');return true;}
+ if(window.matchMedia&&matchMedia('(display-mode: standalone),(display-mode: fullscreen),(display-mode: minimal-ui)').matches)return true;
+ if(navigator.standalone)return true;
+}catch(e){}return false;}
+var shifted=[];
+function unshift(){shifted.forEach(function(el){try{el.style.translate=el.dataset.playhubPrevTranslate||'';delete el.dataset.playhubPrevTranslate;}catch(e){}});shifted=[];}
+function shiftFixed(){
+ var h=B.offsetHeight;if(!h)return;
+ var els=document.querySelectorAll('body *');
+ for(var i=0;i<els.length;i++){var el=els[i];
+  if(el===B||B.contains(el)||el.dataset.playhubPrevTranslate!==undefined)continue;
+  var cs;try{cs=getComputedStyle(el);}catch(e){continue;}
+  if(cs.position!=='fixed')continue;
+  var r=el.getBoundingClientRect();
+  if(r.width===0||r.height===0)continue;
+  if(r.width>=innerWidth*0.92&&r.height>=innerHeight*0.85)continue; /* كانفس/خلفية ملء الشاشة */
+  if(r.top<h&&r.bottom>0){el.dataset.playhubPrevTranslate=el.style.translate||'';
+   el.style.translate='0 '+h+'px';shifted.push(el);}
+ }
+}
+function dismiss(){try{sessionStorage.setItem('playhubApkDismissed','1');}catch(e){}
+ unshift();B.remove();var s=document.getElementById('playhub-apk-style');if(s)s.remove();}
+if(installed()||(function(){try{return sessionStorage.getItem('playhubApkDismissed')==='1';}catch(e){return false;}})()){B.remove();return;}
+B.querySelector('button').addEventListener('click',dismiss);
+try{var r0=B.getBoundingClientRect();
+ if(r0.top>0)B.style.marginTop=(-r0.top)+'px';
+ if(r0.left>0){B.style.marginLeft=(-r0.left)+'px';B.style.marginRight=(-(innerWidth-r0.right))+'px';B.style.width='auto';}
+}catch(e){}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',shiftFixed);else shiftFixed();
+setTimeout(shiftFixed,600);setTimeout(shiftFixed,1800);
+})();</script>
+<!-- /playhub-apk-banner:v2 -->
+
 <div id="top">
  <span class="brand">🎮 محرك الألعاب</span>
  <button class="btn play" id="bPlay">▶ تشغيل</button><button class="btn stop" id="bStop" style="display:none">■ إيقاف</button>
@@ -145,17 +203,50 @@ game.save(key,value)  game.load(key,default)
 game.camera.follow(obj)  game.camera.shake(a)</pre>
 <p class="hint">٥. اضغط ▶ لتجربة اللعبة، و ⬇ لتصدير ملف HTML واحد جاهز للنشر.</p><button class="btn close">إغلاق</button></dialog>
 <dialog id="dlgName"><h3 id="nameTitle">الاسم</h3><div class="row"><input id="nameIn" style="flex:1"></div><button class="btn play" id="nameOk">حفظ</button> <button class="btn close">إلغاء</button></dialog>
-<script>window.THREE_SRC="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js";/* THREE_SRC = نسخة UMD بتتضمّن نصياً جوه اللعبة المُصدَّرة (ملف HTML واحد) — المحرر نفسه بيستخدم نسخة الـmodule تحت */</script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script>window.THREE_SRC="./vendor/three.min.js";/* Three.js 0.160.0 (MIT) مضمّنة محليًا في vendor/ — بلا CDN، وتتضمّن نصياً جوه اللعبة المُصدَّرة */</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<div id="engine-fallback" dir="rtl" hidden style="position:fixed;inset:0;z-index:2147483646;background:#11141d;color:#e8eaf3;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font-family:system-ui,sans-serif">
+  <h2 style="margin:0;font-size:22px" id="engine-fallback-title">المحرك مش قادر يبدأ على الجهاز ده</h2>
+  <p style="margin:0;max-width:520px;line-height:1.9" id="engine-fallback-text"></p>
+  <p style="margin:0;max-width:520px;line-height:1.9;color:#9fb0c9">مشاريعك المحفوظة على الجهاز ما اتمسحتش. جرّب متصفحًا حديثًا (Chrome) وفعّل تسريع الرسوميات من إعدادات المتصفح، وبعدين أعد المحاولة.</p>
+  <button type="button" onclick="location.reload()" style="min-height:48px;padding:10px 26px;font-size:17px;font-weight:800;border:0;border-radius:12px;background:#2f6fed;color:#fff;cursor:pointer">إعادة المحاولة</button>
+</div>
+<script>
+window.__showEngineFallback = function (msg) {
+  var f = document.getElementById('engine-fallback');
+  if (!f) return;
+  document.getElementById('engine-fallback-text').textContent = msg;
+  f.hidden = false; f.style.display = 'flex';
+};
+window.__webglOK = (function () {
+  try {
+    var c = document.createElement('canvas');
+    return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl') || c.getContext('experimental-webgl')));
+  } catch (e) { return false; }
+})();
+if (!window.__webglOK) {
+  window.__showEngineFallback('متصفحك أو جهازك لا يدعم WebGL، وهي التقنية اللازمة لعرض الألعاب ثلاثية الأبعاد، فالمحرر مش هيقدر يرسم المشهد هنا. الأزرار معطلة قصدًا بدل ما تدوس عليها بلا نتيجة.');
+}
+window.addEventListener('error', function (e) {
+  var m = String((e && e.message) || '');
+  if (/webgl|context/i.test(m)) window.__showEngineFallback('فشل إنشاء سياق WebGL للرسم ثلاثي الأبعاد على هذا الجهاز.');
+});
+</script>
 <script type="module">
-import * as THREE from 'three';
-window.THREE = THREE;
-for (const src of ['runtime.js?v=15', 'editor.js?v=27']) {
-  await new Promise((resolve, reject) => {
-    const sc = document.createElement('script');
-    sc.src = src; sc.onload = resolve; sc.onerror = reject;
-    document.body.appendChild(sc);
-  });
+if (window.__webglOK) {
+  try {
+    const THREE = await import('three');
+    window.THREE = THREE;
+    for (const src of ['runtime.js?v=15', 'editor.js?v=27']) {
+      await new Promise((resolve, reject) => {
+        const sc = document.createElement('script');
+        sc.src = src; sc.onload = resolve; sc.onerror = reject;
+        document.body.appendChild(sc);
+      });
+    }
+  } catch (err) {
+    window.__showEngineFallback('تعذر تحميل ملفات المحرك المحلية (Three.js والمحرر). لو لسه مثبّت التطبيق حدّث الصفحة مرة وانت متصل بالإنترنت عشان تكتمل الملفات، وبعدها بيشتغل أوفلاين.');
+  }
 }
 </script>
 <script>
@@ -211,10 +302,4 @@ input[type="radio"]{border-radius:50%}
 input[type="radio"]:checked::after{content:"";position:absolute;left:7px;top:7px;width:10px;height:10px;border-radius:50%;background:#14161f}
 </style>
 
-<!-- apk-install-btn:v1 -->
-<div id="apkInstallBtn" dir="rtl" style="position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:2147483647;display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,#0b7a43,#12a35c);color:#fff;border-radius:999px;padding:6px 8px 6px 16px;box-shadow:0 6px 24px rgba(0,0,0,.45);font-family:system-ui,sans-serif;max-width:94vw">
-<a href="https://mohamedelsayed16399-bit.github.io/game-engine-3d-ar/apk/game-engine-3d-ar.apk" download style="color:#fff;text-decoration:none;font-weight:800;font-size:16px;white-space:nowrap">📲 ثبّت التطبيق على موبايلك</a>
-<button aria-label="إخفاء" onclick="try{sessionStorage.setItem('apkBtnDismissed','1')}catch(e){};document.getElementById('apkInstallBtn').remove()" style="background:rgba(255,255,255,.25);border:0;color:#fff;width:30px;height:30px;border-radius:50%;font-size:17px;line-height:1;cursor:pointer;flex:none">×</button>
-</div>
-<script>(function(){try{var n=(window.Capacitor&&((Capacitor.isNativePlatform&&Capacitor.isNativePlatform())||Capacitor.Plugins))||location.protocol==='capacitor:'||location.protocol==='file:'||document.referrer.indexOf('android-app://')===0;if(n||sessionStorage.getItem('apkBtnDismissed')){var e=document.getElementById('apkInstallBtn');if(e)e.remove();}}catch(e){}})();</script>
 </body></html>

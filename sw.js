@@ -1,33 +1,32 @@
 // service worker — game-engine-3d-ar
-// الشل (index.html والملفات المحلية) من الكاش، وأصول الـCDN المعروفة
-// (Three.js 0.160.0) بتتخزن runtime بعد أول تحميل وتتقدم cache-first بعد كده،
-// فاللعبة تشتغل أوفلاين بعد أول مرة. أول مرة يحتاج إنترنت.
-// إصلاح 2026-12-06: إضافة تخزين runtime للـCDN (كان الأوفلاين بيفشل رغم ادعاء PWA) + رفع إصدار الكاش.
-const CACHE = 'game-engine-3d-ar-v7';
+// Three.js 0.160.0 مضمّنة محليًا في vendor/ (بلا CDN) وتدخل precache،
+// فالمحرر يشتغل أوفلاين بعد أول تحميل. بديل index.html للتنقل فقط،
+// وباقي الطلبات الفاشلة 504 بدل HTML كسكريبت.
+const CACHE = 'game-engine-3d-ar-v8-teamc';
 const PREFIX = 'game-engine-3d-ar-';
-function isOwnCache(k) { return k.startsWith(PREFIX) && k !== CACHE && k !== CDN_CACHE && KEEP.indexOf(k) === -1; }
-const CDN_CACHE = 'game-engine-3d-ar-cdn-v1';
-const KEEP = [CACHE, CDN_CACHE];
-const CORE = ['./', './index.html', './README.md', './editor.js', './runtime.js'];
-const CDN_PREFIXES = ['https://cdn.jsdelivr.net/npm/three@0.160.0/'];
-function isCDN(url) {
-  return CDN_PREFIXES.some(function (p) { return url.indexOf(p) === 0; });
-}
-self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE))); });
-self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter(isOwnCache).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
+const CORE = ['./', './index.html', './editor.js', './runtime.js',
+  './vendor/three.module.min.js', './vendor/three.min.js',
+  './manifest.webmanifest', './manifest.json', './icon-192.png', './icon-512.png'];
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys()
+    .then((keys) => Promise.all(keys.filter((k) => k.startsWith(PREFIX) && k !== CACHE).map((k) => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
-  if (isCDN(e.request.url)) {
-    // cache-first للـCDN المعروف: أول مرة من الشبكة وبيتخزن، وبعدها من الكاش (أوفلاين)
-    e.respondWith(caches.open(CDN_CACHE).then((cache) => cache.match(e.request).then((hit) => {
-      if (hit) return hit;
-      return fetch(e.request).then((res) => {
-        if (res && (res.ok || res.type === 'opaque')) cache.put(e.request, res.clone());
-        return res;
-      });
-    })));
-    return;
-  }
-  e.respondWith(caches.match(e.request).then((r) => r || fetch(e.request).catch(() => caches.match('./index.html'))));
+  e.respondWith(
+    caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || fetch(e.request).then((res) => {
+      if (res && res.ok && new URL(e.request.url).origin === self.location.origin) {
+        const copy = res.clone();
+        caches.open(CACHE).then((c) => c.put(e.request, copy));
+      }
+      return res;
+    }).catch(() => {
+      if (e.request.mode === 'navigate') return caches.match('./index.html');
+      return new Response('', { status: 504, statusText: 'offline' });
+    }))
+  );
 });
-// offline fallback: عند فشل الشبكة يُقدَّم index.html من الكاش إن وُجد (offline)
